@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Generador de paletas</title>
+</head>
+<body>
+    <header>
+        <h1>Generador de paletas Interactivo</h1>
+    </header>
+    <main>
+        <div>
+        <section class = "paleta">
+            <label for="tamPaleta"> Selecione el tamaño de la paleta </label>
+            <select id = "tamPaleta">
+                <option value="6">6</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+            </select>
+            </div>
+
+            <button id="btnGenerar">Generar Paleta</button>
+        </section>
+        <section id = "paleta-container" class = "paleta-grid">
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
