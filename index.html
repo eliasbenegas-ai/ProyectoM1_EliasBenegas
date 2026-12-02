@@ -3,29 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Paletas</title>
+    <!-- Vinculamos la hoja de estilos en español -->
     <link rel="stylesheet" href="css/style.css">
-    <title>Generador de paletas</title>
 </head>
 <body>
+
+    <!-- Cabecera principal -->
     <header>
-        <h1>Generador de paletas Interactivo</h1>
+        <h1>Paletas Random</h1>
+        <p>Generador de Paletas Interactivo</p>
     </header>
+
+    <!-- Contenido principal -->
     <main>
-        <div>
-        <section class = "paleta">
-            <label for="tamPaleta"> Selecione el tamaño de la paleta </label>
-            <select id = "tamPaleta">
-                <option value="6">6</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-            </select>
+        <!-- Panel donde agrupamos las opciones -->
+        <section class="panel-controles">
+            <div class="grupo-botones">
+            <label for="formato">Elige el formato</label>
+            <button id="hex" class="formato">HEX</button>
+            <button id="hsl" class="formato">HSL</button>
+            <button id="rgb" class="formato">RGB</button>
+            </div>
+            
+            <!-- Grupo para el selector -->
+            <div class="grupo-control">
+                <label for="tam-paleta">Tamaño de la paleta:</label>
+                <select id="tam-paleta">
+                    <option value="6">6 colores</option>
+                    <option value="8">8 colores</option>
+                    <option value="9">9 colores</option>
+                </select>
             </div>
 
-            <button id="btnGenerar">Generar Paleta</button>
+            <!-- Botón para generar -->
+            <button id="boton-generar">Generar paleta</button>
         </section>
-        <section id = "paleta-container" class = "paleta-grid">
+
+        <!-- Contenedor donde JavaScript va a dibujar los colores -->
+        <section id="contenedor-paleta" class="grilla-paleta">
         </section>
     </main>
+
+    <!-- Script de JavaScript al final -->
     <script src="app.js"></script>
 </body>
 </html>
