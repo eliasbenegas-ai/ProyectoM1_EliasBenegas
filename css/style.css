@@ -5,9 +5,9 @@
     font-family: 'Inter', sans-serif;
 }
 
-/* ==========================
-   1. ESTILOS DE LA CABECERA
-   ========================== */
+/* 
+1. ESTILOS DE LA CABECERA
+*/
 header {
     background: linear-gradient(135deg, #3555d8, #030b28);
     background-color: #ffffff;
@@ -29,9 +29,9 @@ header p {
     color: #7994ba;
 }
 
-/* ==========================
-   2. CONTENEDOR PRINCIPAL
-   ========================== */
+/* 
+2. CONTENEDOR PRINCIPAL
+*/
 main {
     max-width: 1200px;
     margin: 1rem auto;
@@ -40,9 +40,9 @@ main {
     width: 100%;
 }
 
-/* ==========================
-   3. PANEL DE CONTROLES
-   ========================== */
+/* 
+3. PANEL DE CONTROLES
+*/
 .panel-controles {
     background-color: #dcdbde;
     padding: 1.5rem;
@@ -67,6 +67,30 @@ main {
     font-weight: 600;
     color: #2d5ea2;
     margin-top: 0.7rem;
+}
+
+.grupo-botones button {
+    background-color: #f8fafc;
+    color: #212d3f;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #b0bbc9;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-size: 0.9rem;
+}
+
+.grupo-botones button:hover {
+    background-color: #bdc4ce;
+}
+
+.grupo-botones.active {
+    background-color:  #5747d3;
+}
+
+.grupo-botones button:active {
+    transform: scale(0.90);
 }
 
 
@@ -98,44 +122,9 @@ main {
     border-color: #6f97bc;
 }
 
-/* ==========================
-   4. BOTÓN DE ACCIÓN
-   ========================== */
-#hex 
-    {padding: 0.75rem 1rem;
-    font-size: 0.8rem;
-    border: 1px solid #b0bbc9;
-    border-radius: 8px;
-    background-color: #f8fafc;
-    color: #212d3f;
-    outline: none;
-    cursor: pointer;
-    transition: border-color 0.2s;
-}
-
-#hsl 
-    {padding: 0.75rem 1rem;
-    font-size: 0.8rem;
-    border: 1px solid #b0bbc9;
-    border-radius: 8px;
-    background-color: #f8fafc;
-    color: #212d3f;
-    outline: none;
-    cursor: pointer;
-    transition: border-color 0.2s;
-}
-
-#rgb
-    {padding: 0.75rem 1rem;
-    font-size: 0.8rem;
-    border: 1px solid #b0bbc9;
-    border-radius: 8px;
-    background-color: #f8fafc;
-    color: #212d3f;
-    outline: none;
-    cursor: pointer;
-    transition: border-color 0.2s;
-}
+/* 
+4. BOTÓN DE ACCIÓN
+*/
 
 #boton-generar {
     background-color: #3877dc;
@@ -157,9 +146,9 @@ main {
     transform: scale(0.90);
 }
 
-/* ==========================
-   5. GRILLA DE COLORES (DINÁMICA)
-   ========================== */
+/* 
+5. GRILLA DE COLORES (DINÁMICA)
+*/
 .grilla-paleta {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
