@@ -85,20 +85,11 @@ main {
     background-color: #bdc4ce;
 }
 
-.grupo-botones.active {
-    background-color:  #5747d3;
-}
 
 .grupo-botones button:active {
     transform: scale(0.90);
 }
 
-
-.grupo-control {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
 
 .grupo-control label {
     font-size: 0.9rem;
