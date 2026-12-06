@@ -5,6 +5,14 @@
     font-family: 'Inter', sans-serif;
 }
 
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background-color: #ffffff;
+}
+
 /* 
 1. ESTILOS DE LA CABECERA
 */
@@ -40,6 +48,13 @@ main {
     width: 100%;
 }
 
+footer {
+    font-size: 0.9rem;
+    margin-top: auto;
+    color: #90808097;
+    text-align: center;
+}
+
 /* 
 3. PANEL DE CONTROLES
 */
@@ -47,7 +62,7 @@ main {
     background-color: #dcdbde;
     padding: 1.5rem;
     border-radius: 30px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 6px -1px rgba(27, 26, 26, 0.05), 0 2px 4px -1px rgba(69, 64, 64, 0.515);
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
@@ -117,7 +132,7 @@ main {
 4. BOTÓN DE ACCIÓN
 */
 
-#boton-generar {
+#btn-generar {
     background-color: #3877dc;
     color: #ffffff;
     font-weight: 600;
@@ -129,11 +144,11 @@ main {
     font-size: 1rem;
 }
 
-#boton-generar:hover {
+#btn-generar:hover {
     background-color: #1255e6;
 }
 
-#boton-generar:active {
+#btn-generar:active {
     transform: scale(0.90);
 }
 
@@ -142,7 +157,28 @@ main {
 */
 .grilla-paleta {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
     gap: 1.5rem;
     width: 100%;
+}
+
+.tarjeta-color {
+    display: grid;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px -1px rgba(27, 26, 26, 0.05), 0 2px 4px -1px rgba(69, 64, 64, 0.515);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.codigo-color {
+    background-color: rgba(0, 0, 0, 0.4); 
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-family: monospace;                 
+    padding: 4px 8px;
+    border-radius: 4px;
 }

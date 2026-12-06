@@ -3,48 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador de Paletas</title>
-    <!-- Vinculamos la hoja de estilos en español -->
+    <title>ColorFly Studio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- Cabecera principal -->
     <header>
-        <h1>Paletas Random</h1>
+        <h1>ColorFly Studio</h1>
         <p>Generador de Paletas Interactivo</p>
     </header>
 
-    <!-- Contenido principal -->
     <main>
-        <!-- Panel donde agrupamos las opciones -->
         <section class="panel-controles">
             <div class="grupo-botones">
-            <label for="formato">Elige el formato</label>
-            <button id="hex" class="formato">HEX</button>
-            <button id="hsl" class="formato">HSL</button>
+                <label>Elige el formato</label>
+                <button class="btn-formato activo" data-formato="hex">HEX</button>
+                <button class="btn-formato" data-formato="hsl">HSL</button>
             </div>
             
-            <!-- Grupo para el selector -->
             <div class="grupo-control">
-                <label for="tam-paleta">Tamaño de la paleta:</label>
-                <select id="tam-paleta">
+                <label for="selector-cantidad">Tamaño de la paleta:</label>
+                <select id="selector-cantidad">
                     <option value="6">6 colores</option>
                     <option value="8">8 colores</option>
-                    <option value="9">9 colores</option>
+                    <option value="9" selected>9 colores</option>
                 </select>
             </div>
-
-            <!-- Botón para generar -->
-            <button id="boton-generar">Generar paleta</button>
+            <button id="btn-generar">Generar paleta</button>
         </section>
 
-        <!-- Contenedor donde JavaScript va a dibujar los colores -->
         <section id="contenedor-paleta" class="grilla-paleta">
         </section>
     </main>
 
-    <!-- Script de JavaScript al final -->
+    <footer>
+        <p>ColorFly Studio - Generador de Paletas Random 2026</p>
+    </footer>
+
     <script src="app.js"></script>
 </body>
 </html>
