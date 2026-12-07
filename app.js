@@ -1,27 +1,25 @@
 // 1. ESTADO INICIAL
 let formatoActual = 'hex';
 let cantidadColores = 9;
-let coloresActuales = []; 
+let coloresActuales = [];
 
-// 2. CAPTURAMOS LOS ELEMENTOS DEL HTML (DOM)
+// 2. CAPTURAMOS LOS ELEMENTOS DEL DOM
 const contenedorPaleta = document.getElementById('contenedor-paleta');
 const btnGenerar = document.getElementById('btn-generar');
 const selectorCantidad = document.getElementById('selector-cantidad');
 const botonesFormato = document.querySelectorAll('.btn-formato');
 
-// 3. FÁBRICAS DE COLORES (Crean un objeto con HEX y HSL exactos)
+// 3. FÁBRICA DE UN SOLO COLOR ALEATORIO
 function crearColorAleatorio() {
     const r = Math.floor(Math.random() * 256);
     const g = Math.floor(Math.random() * 256);
     const b = Math.floor(Math.random() * 256);
     
-    // A) Convertir a HEX
     const hex = "#" + [r, g, b].map(x => {
         const h = x.toString(16);
         return h.length === 1 ? "0" + h : h;
     }).join('');
 
-    // B) Convertir a HSL
     const rNorm = r / 255, gNorm = g / 255, bNorm = b / 255;
     const max = Math.max(rNorm, gNorm, bNorm), min = Math.min(rNorm, gNorm, bNorm);
     let h, s, l = (max + min) / 2;
@@ -41,63 +39,105 @@ function crearColorAleatorio() {
     
     const hsl = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
 
-    return { hex, hsl };
+    // 🧠 NUEVO: Cada color nace con la propiedad 'bloqueado' en falso
+    return { hex, hsl, bloqueado: false };
 }
 
-// 4. FUNCIÓN PARA CREAR UNA NUEVA PALETA ALEATORIA
+// 4. FUNCIÓN PARA GENERAR O ACTUALIZAR LA PALETA (RESPETANDO LOS BLOQUEOS)
 function generarNuevaPaleta() {
-    coloresActuales = [];
-    for (let i = 0; i < cantidadColores; i++) {
-        coloresActuales.push(crearColorAleatorio()); 
+    // Si la lista está totalmente vacía (al arrancar la página), la llenamos de cero
+    if (coloresActuales.length === 0) {
+        for (let i = 0; i < cantidadColores; i++) {
+            coloresActuales.push(crearColorAleatorio());
+        }
+    } else {
+        // Si ya hay colores, recorrimos la lista uno por uno
+        for (let i = 0; i < cantidadColores; i++) {
+
+            if (!coloresActuales[i].bloqueado) {
+                coloresActuales[i] = crearColorAleatorio();
+            }
+        }
     }
-    renderizarPaleta(); 
+    renderizarPaleta();
 }
 
-// 5. FUNCIÓN PARA DIBUJAR EN PANTALLA (Usa los colores que ya están guardados)
+// 5. FUNCIÓN PARA DIBUJAR EN PANTALLA
 function renderizarPaleta() {
     contenedorPaleta.innerHTML = '';
 
-    coloresActuales.forEach((colorObj) => {
+    coloresActuales.forEach((colorObj, indice) => {
         const textoAmostrar = formatoActual === 'hex' ? colorObj.hex : colorObj.hsl;
 
         const tarjeta = document.createElement('div');
         tarjeta.classList.add('tarjeta-color');
-        tarjeta.style.backgroundColor = colorObj.hex; 
+        tarjeta.style.backgroundColor = colorObj.hex;
+
+        if (colorObj.bloqueado) {
+            tarjeta.classList.add('bloqueado');
+        }
+
+        const botonCandado = document.createElement('button');
+        botonCandado.classList.add('btn-candado');
+        botonCandado.textContent = colorObj.bloqueado ? '🔒' : '🔓';
+
+        botonCandado.addEventListener('click', (evento) => {
+            evento.stopPropagation(); 
+
+            colorObj.bloqueado = !colorObj.bloqueado;
+
+            botonCandado.textContent = colorObj.bloqueado ? '🔒' : '🔓';
+
+            tarjeta.classList.toggle('bloqueado');
+        });
+
         const textoCodigo = document.createElement('span');
         textoCodigo.classList.add('codigo-color');
         textoCodigo.textContent = textoAmostrar;
-        
+
+        tarjeta.appendChild(botonCandado);
         tarjeta.appendChild(textoCodigo);
+
+        tarjeta.addEventListener('click', () => {
+            navigator.clipboard.writeText(textoAmostrar).then(() => {
+                tarjeta.classList.add('copiado');
+                const textoOriginal = textoCodigo.textContent;
+                textoCodigo.textContent = "¡Copiado!";
+                setTimeout(() => {
+                    tarjeta.classList.remove('copiado');
+                    textoCodigo.textContent = textoOriginal;
+                }, 1200);
+            });
+        });
+
         contenedorPaleta.appendChild(tarjeta);
     });
 }
 
-// 6. EVENTOS (ESCUCHANDO AL USUARIO)
-
-// A) Botón "Generar paleta"
+// 6. EVENTOS DE LOS CONTROLES
 btnGenerar.addEventListener('click', () => {
     generarNuevaPaleta();
 });
 
-// B) Selector de cantidad
 selectorCantidad.addEventListener('change', (evento) => {
     cantidadColores = Number(evento.target.value);
-    generarNuevaPaleta();
+    coloresActuales = coloresActuales.slice(0, cantidadColores);
+    while (coloresActuales.length < cantidadColores) {
+        coloresActuales.push(crearColorAleatorio());
+    }
+    renderizarPaleta();
 });
 
-// C) Botones de formato (HEX o HSL)
 botonesFormato.forEach((boton) => {
     boton.addEventListener('click', () => {
         botonesFormato.forEach((btn) => btn.classList.remove('activo'));
         boton.classList.add('activo');
-        
         formatoActual = boton.dataset.formato;
-        
         renderizarPaleta();
     });
 });
 
-// 7. DISPARADOR INICIAL AL CARGAR LA PÁGINA
+// 7. DISPARADOR INICIAL
 document.addEventListener('DOMContentLoaded', () => {
     generarNuevaPaleta();
 });

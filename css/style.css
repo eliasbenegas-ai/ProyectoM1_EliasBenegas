@@ -157,7 +157,7 @@ footer {
 */
 .grilla-paleta {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     gap: 1.5rem;
     width: 100%;
 }
@@ -181,4 +181,48 @@ footer {
     font-family: monospace;                 
     padding: 4px 8px;
     border-radius: 4px;
+}
+
+.codigo-color:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.tarjeta-color:hover {
+    transform: translateY(-5px); /* Se eleva un poquito al pasar el mouse */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo para acomodar el botón de candado dentro de la tarjeta */
+.tarjeta-color {
+    position: relative; /* Necesario para ubicar elementos absolutos adentro si quisieramos */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 80px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-candado {
+    position: content;
+    background: rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.btn-candado:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.tarjeta-color.bloqueado {
+    box-shadow: inset 0 0 0 4px #46454282; 
 }
