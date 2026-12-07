@@ -39,22 +39,18 @@ function crearColorAleatorio() {
     
     const hsl = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
 
-    // 🧠 NUEVO: Cada color nace con la propiedad 'bloqueado' en falso
     return { hex, hsl, bloqueado: false };
 }
 
-// 4. FUNCIÓN PARA GENERAR O ACTUALIZAR LA PALETA (RESPETANDO LOS BLOQUEOS)
+// 4. FUNCIÓN PARA GENERAR NUEVA PALETA (RESPETANDO BLOQUEOS)
 function generarNuevaPaleta() {
-    // Si la lista está totalmente vacía (al arrancar la página), la llenamos de cero
     if (coloresActuales.length === 0) {
         for (let i = 0; i < cantidadColores; i++) {
             coloresActuales.push(crearColorAleatorio());
         }
     } else {
-        // Si ya hay colores, recorrimos la lista uno por uno
         for (let i = 0; i < cantidadColores; i++) {
-
-            if (!coloresActuales[i].bloqueado) {
+            if (coloresActuales[i] && !coloresActuales[i].bloqueado) {
                 coloresActuales[i] = crearColorAleatorio();
             }
         }
@@ -66,38 +62,42 @@ function generarNuevaPaleta() {
 function renderizarPaleta() {
     contenedorPaleta.innerHTML = '';
 
-    coloresActuales.forEach((colorObj, indice) => {
+    coloresActuales.forEach((colorObj) => {
         const textoAmostrar = formatoActual === 'hex' ? colorObj.hex : colorObj.hsl;
 
+        // Creamos la tarjeta visual
         const tarjeta = document.createElement('div');
         tarjeta.classList.add('tarjeta-color');
         tarjeta.style.backgroundColor = colorObj.hex;
 
+        // Si el color está bloqueado, agregamos la clase visual
         if (colorObj.bloqueado) {
             tarjeta.classList.add('bloqueado');
         }
 
+        // Creamos el botón de candado
         const botonCandado = document.createElement('button');
         botonCandado.classList.add('btn-candado');
         botonCandado.textContent = colorObj.bloqueado ? '🔒' : '🔓';
 
+        // Evento para bloquear/desbloquear
         botonCandado.addEventListener('click', (evento) => {
             evento.stopPropagation(); 
-
             colorObj.bloqueado = !colorObj.bloqueado;
-
             botonCandado.textContent = colorObj.bloqueado ? '🔒' : '🔓';
-
             tarjeta.classList.toggle('bloqueado');
         });
 
+        // Creamos el texto del código
         const textoCodigo = document.createElement('span');
         textoCodigo.classList.add('codigo-color');
         textoCodigo.textContent = textoAmostrar;
-
+        
+        // Ensamblamos la tarjeta
         tarjeta.appendChild(botonCandado);
         tarjeta.appendChild(textoCodigo);
 
+        // Evento para copiar al portapapeles
         tarjeta.addEventListener('click', () => {
             navigator.clipboard.writeText(textoAmostrar).then(() => {
                 tarjeta.classList.add('copiado');
@@ -121,10 +121,31 @@ btnGenerar.addEventListener('click', () => {
 
 selectorCantidad.addEventListener('change', (evento) => {
     cantidadColores = Number(evento.target.value);
-    coloresActuales = coloresActuales.slice(0, cantidadColores);
-    while (coloresActuales.length < cantidadColores) {
-        coloresActuales.push(crearColorAleatorio());
+
+// 7.BlOQUEO DE COLORES AL CAMBIAR LA CANTIDAD
+    
+    let nuevaLista = [];
+
+    for (let i = 0; i < cantidadColores; i++) {
+        if (coloresActuales[i]) {
+            nuevaLista.push(coloresActuales[i]);
+        } else {
+            nuevaLista.push(crearColorAleatorio());
+        }
     }
+
+    const bloqueadosPerdidos = coloresActuales.slice(cantidadColores).filter(c => c.bloqueado);
+
+    bloqueadosPerdidos.forEach(colorBloqueado => {
+        const indiceLibre = nuevaLista.findIndex(c => !c.bloqueado);
+        if (indiceLibre !== -1) {
+            nuevaLista[indiceLibre] = colorBloqueado;
+        } else {
+            nuevaLista.push(colorBloqueado);
+        }
+    });
+
+    coloresActuales = nuevaLista.slice(0, cantidadColores);
     renderizarPaleta();
 });
 
@@ -137,7 +158,7 @@ botonesFormato.forEach((boton) => {
     });
 });
 
-// 7. DISPARADOR INICIAL
+// 8. DISPARADOR INICIAL AL CARGAR LA PÁGINA
 document.addEventListener('DOMContentLoaded', () => {
     generarNuevaPaleta();
 });
