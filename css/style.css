@@ -188,13 +188,13 @@ footer {
 }
 
 .tarjeta-color:hover {
-    transform: translateY(-5px); /* Se eleva un poquito al pasar el mouse */
+    transform: translateY(-5px); 
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Estilo para acomodar el botón de candado dentro de la tarjeta */
+
 .tarjeta-color {
-    position: relative; /* Necesario para ubicar elementos absolutos adentro si quisieramos */
+    position: relative; 
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
