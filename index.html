@@ -34,6 +34,28 @@
 
         <section id="contenedor-paleta" class="grilla-paleta">
         </section>
+
+        <section id="seccion-guardadas" class="seccion-guardadas">
+            <div class="encabezado-guardadas">
+                <h2>Paletas guardadas</h2>
+                <button id="btn-guardar-paleta" type="button">Guardar paleta</button>
+            </div>
+
+            <div id="formulario-nombre" class="formulario-nombre oculto">
+        <label for="input-nombre-paleta">Nombre de la paleta:</label>
+        <input
+            id="input-nombre-paleta"
+            type="text"
+            maxlength="30"
+            placeholder="Ej: Atardecer en Córdoba"
+        />
+        <button id="btn-confirmar-guardado" type="button">Confirmar</button>
+        <button id="btn-cancelar-guardado" type="button">Cancelar</button>
+    </div>
+
+            <p id="mensaje-guardado" class="mensaje-guardado" aria-live="polite"></p>
+            <div id="contenedor-guardadas" class="contenedor-guardadas"></div>
+        </section>
     </main>
 
     <footer>

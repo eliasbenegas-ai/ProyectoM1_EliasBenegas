@@ -226,3 +226,147 @@ footer {
 .tarjeta-color.bloqueado {
     box-shadow: inset 0 0 0 4px #46454282; 
 }
+
+.seccion-guardadas {
+    margin-top: 2rem;
+    padding: 1.5rem;
+}
+
+.encabezado-guardadas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.contenedor-guardadas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+}
+
+.paleta-guardada {
+    border-radius: 10px;
+    padding: 0.75rem;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.289);
+    transition: transform 0.2s ease;
+}
+
+.paleta-guardada:hover {
+    transform: translateY(-3px);
+}
+
+.franja-colores {
+    display: flex;
+    height: 48px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.muestra-color {
+    flex: 1;
+    height: 100%;
+}
+
+#btn-guardar-paleta {
+    background-color: #3877dc;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-size: 0.9rem;
+}
+
+#btn-guardar-paleta:hover {
+    background-color: #1255e6;
+}
+
+#btn-guardar-paleta:active {
+    transform: scale(0.90);
+}
+
+.mensaje-guardado {
+    min-height: 1.4rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    color: #2ecc71;
+}
+
+.mensaje-guardado.advertencia {
+    color: #e74c3c;
+}
+
+.formulario-nombre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.264);
+}
+
+.formulario-nombre.oculto {
+    display: none;
+}
+
+.formulario-nombre input {
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.95rem;
+}
+
+#btn-confirmar-guardado {
+    background-color: #2ecc71;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-size: 0.9rem;
+}
+
+#btn-confirmar-guardado:hover {
+    background-color: #27ae60;
+}
+
+#btn-cancelar-guardado {
+    background-color: #e74c3c;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-size: 0.9rem;
+}
+
+#btn-cancelar-guardado:hover {
+    background-color: #c0392b;
+}
+
+.btn-eliminar-paleta {
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border: none;
+    border-radius: 30px;
+    background-color: #e74c3c;
+    color: #ffffff;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.btn-eliminar-paleta:hover {
+    background-color: #c0392b;
+}
