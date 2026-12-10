@@ -92,16 +92,16 @@ colorfly-studio/
 * **Objetivo:** Implementar la generación aleatoria de colores con conversión matemática entre formatos y copiado al portapapeles con confirmación visual.
 * **Resultado y verificación:** Se desacopló la generación del renderizado para permitir alternar entre HEX y HSL sin perder los colores visibles, verificando el funcionamiento de la `Clipboard API`.
 * **Evidencia:**
-  ![Generación y copiado de colores](docs/ia/01-generacion-y-copiado.png)
+  ![Generación y copiado de colores](/Capturas-ia/1..png)
 
 ### Etapa 2: Bloqueo individual y rescate al redimensionar
 * **Objetivo:** Permitir fijar colores individuales y evitar su pérdida al reducir la cantidad de tarjetas de la paleta.
 * **Resultado y verificación:** Se incorporó la propiedad `bloqueado` por color, el uso de `stopPropagation()` en el botón de candado y la reubicación automática al achicar la paleta.
 * **Evidencia:**
-  ![Sistema de bloqueo de colores](docs/ia/02-bloqueo-colores.png)
+  ![Sistema de bloqueo de colores](/Capturas-ia/2..png)
 
 ### Etapa 3: Guardado con nombre, validación de duplicados y persistencia
 * **Objetivo:** Permitir almacenar paletas con nombre propio, evitar duplicados, persistirlas en `localStorage` y eliminarlas individualmente.
 * **Ajuste técnico documentado:** Durante la implementación del botón de borrado en `.forEach()`, se corrigió la recepción del parámetro `indice` para que `splice(indice, 1)` eliminara exactamente la paleta seleccionada y sincronizara `localStorage`.
 * **Evidencia:**
-  ![Paletas guardadas y localStorage](docs/ia/03-paletas-guardadas.png)
+  ![Paletas guardadas y localStorage](/Capturas-ia/3..png)
